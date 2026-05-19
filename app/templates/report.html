@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="py-5 animate__animated animate__fadeIn">
+    <div class="container">
+        <!-- Top Navigation -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-light rounded-pill px-4 btn-sm shadow-sm">
+                <i class="fas fa-arrow-left me-2"></i> Dashboard
+            </a>
+            <button onclick="window.print()" class="btn btn-white rounded-pill px-4 btn-sm shadow-sm">
+                <i class="fas fa-print me-2"></i> Print Report
+            </button>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Column: Image & Health Card -->
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden mb-4 h-100">
+                    <div class="position-relative">
+                        <img src="{{ url_for('static', filename=result.image) }}" class="img-fluid w-100 object-fit-cover" style="height: 400px;" alt="Analyzed Leaf">
+                        <div class="position-absolute top-0 end-0 m-3">
+                            <span class="badge {% if result.severity == 'High' %}bg-danger{% elif result.severity == 'Medium' %}bg-warning text-dark{% else %}bg-success{% endif %} shadow-sm px-3 py-2 rounded-pill">
+                                {{ result.severity }} Severity
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body p-4 text-center">
+                        <div class="bg-success-subtle d-inline-flex p-3 rounded-circle mb-3">
+                            <i class="fas fa-leaf fa-2x text-success"></i>
+                        </div>
+                        <h3 class="fw-bold mb-1">{{ result.plant_name }}</h3>
+                        <p class="text-secondary mb-4">Detected Plant: <span class="fw-bold">{{ result.plant }}</span></p>
+                        
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="p-3 bg-light rounded-4">
+                                    <h6 class="text-secondary small text-uppercase mb-1">Confidence</h6>
+                                    <h4 class="fw-bold mb-0 text-success">{{ result.confidence }}%</h4>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3 bg-light rounded-4">
+                                    <h6 class="text-secondary small text-uppercase mb-1">Diagnosis</h6>
+                                    <h6 class="fw-bold mb-0 {% if result.disease == 'Healthy' %}text-success{% else %}text-danger{% endif %}">{{ result.disease }}</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Diagnostic Details -->
+            <div class="col-lg-7">
+                <div class="d-flex flex-column gap-4">
+                    
+                    <!-- Treatment Card -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4 border-start border-success border-5">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="bg-success-subtle p-3 rounded-4 me-3">
+                                <i class="fas fa-hand-holding-medical text-success fa-lg"></i>
+                            </div>
+                            <h5 class="fw-bold mb-0">Recommended Treatment 💊</h5>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            {% if result.treatment is iterable and result.treatment is not string %}
+                                {% for item in result.treatment %}
+                                <li class="list-group-item border-0 bg-transparent ps-0 py-2 d-flex align-items-start">
+                                    <i class="fas fa-check-circle text-success mt-1 me-3"></i>
+                                    <span class="text-secondary">{{ item }}</span>
+                                </li>
+                                {% endfor %}
+                            {% else %}
+                                <li class="list-group-item border-0 bg-transparent ps-0 py-2 d-flex align-items-start">
+                                    <i class="fas fa-check-circle text-success mt-1 me-3"></i>
+                                    <span class="text-secondary">{{ result.treatment }}</span>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+
+                    <!-- Prevention Card -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4 border-start border-primary border-5">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="bg-primary-subtle p-3 rounded-4 me-3">
+                                <i class="fas fa-shield-alt text-primary fa-lg"></i>
+                            </div>
+                            <h5 class="fw-bold mb-0">Prevention Strategies 🛡️</h5>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            {% if result.prevention is iterable and result.prevention is not string %}
+                                {% for item in result.prevention %}
+                                <li class="list-group-item border-0 bg-transparent ps-0 py-2 d-flex align-items-start">
+                                    <i class="fas fa-shield text-primary mt-1 me-3"></i>
+                                    <span class="text-secondary">{{ item }}</span>
+                                </li>
+                                {% endfor %}
+                            {% else %}
+                                <li class="list-group-item border-0 bg-transparent ps-0 py-2 d-flex align-items-start">
+                                    <i class="fas fa-shield text-primary mt-1 me-3"></i>
+                                    <span class="text-secondary">{{ result.prevention }}</span>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+
+                    <!-- Best Practices Card -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4 border-start border-warning border-5">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="bg-warning-subtle p-3 rounded-4 me-3">
+                                <i class="fas fa-star text-warning fa-lg"></i>
+                            </div>
+                            <h5 class="fw-bold mb-0">Agricultural Best Practices 🌿</h5>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            {% if result.best_practices is iterable and result.best_practices is not string %}
+                                {% for item in result.best_practices %}
+                                <li class="list-group-item border-0 bg-transparent ps-0 py-2 d-flex align-items-start">
+                                    <i class="fas fa-leaf text-warning mt-1 me-3"></i>
+                                    <span class="text-secondary">{{ item }}</span>
+                                </li>
+                                {% endfor %}
+                            {% else %}
+                                <li class="list-group-item border-0 bg-transparent ps-0 py-2 d-flex align-items-start">
+                                    <i class="fas fa-leaf text-warning mt-1 me-3"></i>
+                                    <span class="text-secondary">{{ result.best_practices }}</span>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .object-fit-cover { object-fit: cover; }
+    .bg-success-subtle { background-color: #e8f8f0; }
+    .bg-primary-subtle { background-color: #e3f2fd; }
+    .bg-danger-subtle { background-color: #ffebee; }
+    .bg-warning-subtle { background-color: #fff8e1; }
+    .card { transition: transform 0.2s; }
+    .card:hover { transform: translateY(-5px); }
+    @media print {
+        .navbar, .footer, .btn, .d-flex.justify-content-between.align-items-center.mb-4 { display: none !important; }
+        .card { border: 1px solid #eee !important; box-shadow: none !important; transform: none !important; }
+        .col-lg-5, .col-lg-7 { width: 100% !important; }
+    }
+</style>
+{% endblock %}

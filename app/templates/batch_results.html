@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-4 fade-in">
+    <div class="col-md-11">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold text-primary mb-1">Batch Analysis Results</h2>
+                <p class="text-muted">Diagnostic overview for {{ reports|length }} images processed.</p>
+            </div>
+            <a href="{{ url_for('prediction.upload') }}" class="btn btn-outline-primary rounded-pill px-4">
+                <i class="fa-solid fa-plus me-2"></i>New Analysis
+            </a>
+        </div>
+
+        <div class="row g-4">
+            {% for report in reports %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0 report-card hover-lift">
+                    <div class="position-relative">
+                        <img src="{{ url_for('static', filename=report.image_path) }}" class="card-img-top" alt="Target Leaf" style="height: 200px; object-fit: cover;">
+                        <div class="position-absolute top-0 end-0 m-2">
+                             <span class="badge severity-badge-{{ report.severity }} shadow-sm">{{ report.severity }}</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title fw-bold mb-0 text-truncate" title="{{ report.disease }}">
+                                <i class="fa-solid fa-virus-slash me-2 text-danger"></i>{{ report.disease }}
+                            </h5>
+                            <span class="text-primary fw-bold">{{ report.infection }}%</span>
+                        </div>
+                        
+                        <p class="card-text small text-muted mb-3">
+                            <i class="fa-solid fa-suitcase-medical me-2"></i><strong>Treatment:</strong> 
+                            {{ report.treatment.organic[0]|truncate(80) if report.treatment.organic else 'No specific treatment suggested.' }}
+                        </p>
+                        
+                        <div class="d-grid">
+                            <a href="{{ url_for('prediction.result', report_id=report._id) }}" class="btn btn-sm btn-light border">
+                                View Detailed Report <i class="fa-solid fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="mt-5 text-center p-4 bg-white rounded shadow-sm">
+             <i class="fa-solid fa-circle-info text-info fs-4 mb-2"></i>
+             <p class="mb-0 text-muted small">All data processed using native OpenCV logic and custom logic modules for accurate diagnostic mapping.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+.report-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    border-radius: 12px;
+}
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.severity-badge-Healthy { background-color: #2ecc71; color: white; }
+.severity-badge-None { background-color: #2ecc71; color: white; }
+.severity-badge-Moderate { background-color: #f1c40f; color: #333; }
+.severity-badge-Severe { background-color: #e74c3c; color: white; }
+
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+{% endblock %}

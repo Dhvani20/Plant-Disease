@@ -1,0 +1,112 @@
+:root {
+    --primary-color: #2e7d32;
+    --primary-hover: #1b5e20;
+    --secondary-color: #f1f8e9;
+    --bg-color: #f1f8e9;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --dark-text: #2c3e50;
+    --text-muted: #7f8c8d;
+    --border-color: rgba(0, 0, 0, 0.05);
+    --accent-green: #a5d6a7;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Inter', sans-serif;
+    color: var(--dark-text);
+    transition: background-color 0.3s, color 0.3s;
+    line-height: 1.6;
+}
+
+/* Glassmorphism Cards */
+.card {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(46, 125, 50, 0.1);
+}
+
+.navbar {
+    background-color: var(--primary-color) !important;
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    border: none;
+    padding: 0.8rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+}
+
+.dashboard-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    padding: 4rem 0;
+    margin-bottom: 2rem;
+    border-radius: 0 0 40px 40px;
+    color: white;
+}
+
+.feature-card {
+    border: 1px solid transparent !important;
+}
+
+.feature-card:hover {
+    border-color: var(--accent-green) !important;
+    background: white !important;
+}
+
+.icon-box {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+}
+
+.shadow-2xl {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.rounded-5 {
+    border-radius: 2.5rem !important;
+}
+
+/* Severity Badges */
+.severity-badge-Healthy { background-color: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+.severity-badge-Low { background-color: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.severity-badge-Medium { background-color: #ffedd5; color: #9a3412; border: 1px solid #fbbf24; }
+.severity-badge-High { background-color: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+.floating-card {
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    max-width: 250px;
+    z-index: 10;
+}
+
+@media (max-width: 768px) {
+    .floating-card {
+        display: none;
+    }
+}

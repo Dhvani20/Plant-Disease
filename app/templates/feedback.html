@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <h3 class="text-center mb-4">Submit Post-Treatment Feedback</h3>
+        <div class="card p-4">
+            <p class="text-muted text-center">Original Diagnosis: <strong>{{ report.disease }}</strong></p>
+            
+            <form action="{{ url_for('feedback.submit_feedback', report_id=report._id) }}" method="POST" enctype="multipart/form-data">
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Plant Status</label>
+                    <select name="status" class="form-select" required>
+                        <option value="" disabled selected>Select current status</option>
+                        <option value="Recovered">Recovered / Better</option>
+                        <option value="Same">No Change</option>
+                        <option value="Worse">Got Worse</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Upload new photo</label>
+                    <input type="file" name="file" class="form-control" accept=".png, .jpg, .jpeg" required>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">Submit Feedback</button>
+                </div>
+            </form>
+            <div class="text-center mt-3">
+                <a href="{{ url_for('prediction.result', report_id=report._id) }}" class="text-secondary text-decoration-none">Cancel</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

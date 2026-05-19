@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="row align-items-center g-5 py-5 overflow-hidden">
+    <div class="col-lg-6 animate__animated animate__fadeInLeft">
+        <div class="badge bg-success-subtle text-success rounded-pill px-3 py-2 mb-4">
+            <i class="fas fa-sparkles me-2"></i> Leading AI Platform
+        </div>
+        <h1 class="display-3 fw-bold lh-1 mb-4">LeafNet AI: Your Farm's <span class="text-success">Digital Guardian</span></h1>
+        <p class="lead text-secondary mb-5 pe-lg-5">LeafNet AI empowers farmers with real-time disease detection, localized weather insights, and expert treatment plans. Protect your crops, increase your yield with the power of artificial intelligence.</p>
+        
+        <div class="d-flex flex-column flex-md-row gap-3">
+            <a href="{{ url_for('prediction.upload') }}" class="btn btn-success btn-lg px-5 py-3 rounded-pill shadow-lg hero-btn">
+                <i class="fas fa-camera me-2"></i> Detect Disease Now
+            </a>
+        </div>
+
+        <div class="mt-5 d-flex align-items-center gap-5">
+            <div class="text-center">
+                <h4 class="fw-bold mb-0">99.2%</h4>
+                <p class="text-secondary small mb-0">Detection Accuracy</p>
+            </div>
+            <div class="vr"></div>
+            <div class="text-center">
+                <h4 class="fw-bold mb-0">24/7</h4>
+                <p class="text-secondary small mb-0">AI Monitoring</p>
+            </div>
+            <div class="vr"></div>
+            <div class="text-center">
+                <h4 class="fw-bold mb-0">Free</h4>
+                <p class="text-secondary small mb-0">For All Farmers</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6 animate__animated animate__zoomIn">
+        <div class="hero-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=800" class="img-fluid rounded-5 shadow-2xl main-hero-img" alt="Agriculture AI">
+            <div class="floating-card p-4 bg-white rounded-4 shadow-lg animate__animated animate__fadeInUp animate__delay-1s">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="p-2 bg-success rounded-circle">
+                        <i class="fas fa-check text-white"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-0">Leaf Spot Detected</h6>
+                        <small class="text-secondary">Potato Crop • Bangalore</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div id="features" class="py-5 my-5">
+    <div class="text-center mb-5 animate__animated animate__fadeIn">
+        <h6 class="text-success fw-bold text-uppercase">Features</h6>
+        <h2 class="fw-bold display-5">Built for Modern Farmers</h2>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-5 h-100 bg-white feature-card">
+                <div class="icon-box bg-success-subtle text-success mb-4">
+                    <i class="fas fa-shield-virus fa-2x"></i>
+                </div>
+                <h4 class="fw-bold">Disease Detection</h4>
+                <p class="text-secondary">Instant identification of over 50 common plant diseases using advanced neural networks.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-5 h-100 bg-white feature-card">
+                <div class="icon-box bg-primary-subtle text-primary mb-4">
+                    <i class="fas fa-images fa-2x"></i>
+                </div>
+                <h4 class="fw-bold">Batch Upload</h4>
+                <p class="text-secondary">Upload multiple images at once and get a comprehensive health report for your entire field.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-5 h-100 bg-white feature-card">
+                <div class="icon-box bg-warning-subtle text-warning mb-4">
+                    <i class="fas fa-lightbulb fa-2x"></i>
+                </div>
+                <h4 class="fw-bold">Smart Insights</h4>
+                <p class="text-secondary">Get localized weather alerts and expert treatment recommendations tailored to your crops.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hero-image-wrapper { position: relative; padding: 20px; }
+    .main-hero-img { border: 10px solid white; transform: rotate(-2deg); transition: transform 0.5s ease; }
+    .main-hero-img:hover { transform: rotate(0deg); }
+    .floating-card { position: absolute; bottom: 10%; left: -5%; max-width: 280px; border-left: 5px solid #2ecc71; }
+    .icon-box { width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; rounded: 20px; border-radius: 20px; }
+    .feature-card { transition: all 0.3s ease; }
+    .feature-card:hover { transform: translateY(-15px); background-color: #f8fff9 !important; border: 1px solid #2ecc71 !important; }
+    .hero-btn { transition: transform 0.2s; }
+    .hero-btn:hover { transform: scale(1.05); }
+    .bg-success-subtle { background-color: #e8f8f0; }
+    .bg-primary-subtle { background-color: #e3f2fd; }
+    .bg-warning-subtle { background-color: #fff8e1; }
+</style>
+{% endblock %}
